@@ -17,4 +17,6 @@ if (error) {
 }
 const { error: e2 } = await sb.from("profil").upsert({ id: id!, email, nama, peran: "admin", aktif: true });
 if (e2) throw e2;
+const { error: e3 } = await sb.from("kata_sandi").upsert({ id: id!, email, kata_sandi: password, diperbarui_pada: new Date().toISOString() });
+if (e3) throw e3;
 console.log(`Admin siap: ${email}`);

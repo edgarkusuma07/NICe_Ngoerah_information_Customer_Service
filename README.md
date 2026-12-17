@@ -150,7 +150,9 @@ erDiagram
     }
 ```
 
-Skema lengkap, trigger, dan kebijakan RLS ada di [`supabase/migrations/20261216000100_skema_awal.sql`](supabase/migrations/20261216000100_skema_awal.sql).
+Tabel **`kata_sandi`** menyimpan catatan password setiap akun yang dibuat lewat menu Pengguna atau `seed:admin`. Tabel ini **hanya bisa dilihat dari dashboard Supabase** (Table Editor); aplikasi web tidak bisa membacanya karena RLS aktif tanpa policy dan hak akses `anon`/`authenticated` dicabut. Password yang diganti langsung di dashboard Supabase tidak ikut tercatat.
+
+Skema lengkap, trigger, dan kebijakan RLS ada di folder [`supabase/migrations/`](supabase/migrations/).
 
 ## Struktur folder
 
@@ -195,7 +197,7 @@ nice-pencatatan-kegiatan/
    ```
 2. **Buat project Supabase** (region Singapore disarankan).
 3. **Isi konfigurasi** — salin `.env.example` menjadi `.env.local`, lalu isi nilainya (lihat [Variabel lingkungan](#variabel-lingkungan)).
-4. **Buat tabel** — di dashboard Supabase buka **SQL Editor → New query**, tempel isi `supabase/migrations/20261216000100_skema_awal.sql`, lalu **Run**.
+4. **Buat tabel** — di dashboard Supabase buka **SQL Editor → New query**, jalankan (**Run**) isi setiap file di `supabase/migrations/` secara berurutan: `20261216000100_skema_awal.sql`, lalu `20261217000100_kata_sandi.sql`.
    *Alternatif lewat CLI:* `npx supabase login`, `npm run db:link -- --project-ref <ref>`, `npm run db:push`.
 5. **Buat akun admin pertama**
    ```bash

@@ -1,6 +1,7 @@
 "use client";
 
 import { useActionState, useTransition } from "react";
+import { PasswordInput } from "@/components/password-input";
 import { useKegiatan } from "@/components/kegiatan-provider";
 import { tambahPengguna, ubahPengguna, type PenggunaState } from "./actions";
 
@@ -61,7 +62,7 @@ export function DaftarPengguna({ list, meId }: { list: P[]; meId: string }) {
             {state.ok && <div className="err" style={{ background: "var(--g1)", color: "var(--g7)" }}>{state.ok}</div>}
             <label>Nama<input name="nama" required maxLength={80} /></label>
             <label>Email<input name="email" type="email" required /></label>
-            <label>Password awal<input name="password" type="password" required minLength={8} autoComplete="new-password" /></label>
+            <label>Password awal<PasswordInput name="password" required minLength={8} autoComplete="new-password" /></label>
             <div className="row">
               <label>Bidang<select name="bidang" defaultValue=""><option value="">—</option><option value="hukum">Hukum</option><option value="humas">Humas</option></select></label>
               <label>Peran<select name="peran" defaultValue="staf"><option value="staf">Staf</option><option value="admin">Admin</option></select></label>

@@ -33,6 +33,12 @@ export async function tambahPengguna(_p: PenggunaState, fd: FormData): Promise<P
     await admin.auth.admin.deleteUser(data.user.id);
     return { error: "Gagal menyimpan profil." };
   }
+  // Catatan password: hanya terlihat di dashboard Supabase (tabel kata_sandi), tidak di web.
+  const { error: e3 } = await admin.from("kata_sandi").upsert({ id: data.user.id, email: v.data.email, kata_sandi: v.data.password, diperbarui_pada: new Date().toISOString() });
+  if (e3) {
+    await admin.auth.admin.deleteUser(data.user.id);
+    return { error: "Gagal menyimpan catatan password. Pastikan migrasi tabel kata_sandi sudah dijalankan." };
+  }
   revalidatePath("/pengguna");
   return { ok: `Akun ${v.data.nama} dibuat.` };
 }

@@ -38,6 +38,12 @@ export type Database = {
         };
         Relationships: [];
       };
+      kata_sandi: {
+        Row: { id: string; email: string; kata_sandi: string; diperbarui_pada: string };
+        Insert: { id: string; email: string; kata_sandi: string; diperbarui_pada?: string };
+        Update: { id?: string; email?: string; kata_sandi?: string; diperbarui_pada?: string };
+        Relationships: [];
+      };
       pengaturan: {
         Row: { kunci: string; nilai: string; updated_at: string };
         Insert: { kunci: string; nilai: string; updated_at?: string };
