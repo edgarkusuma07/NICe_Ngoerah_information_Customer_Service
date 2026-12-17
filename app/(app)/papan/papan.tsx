@@ -73,9 +73,10 @@ export function Papan({ senin, list, judul }: { senin: string; list: Kegiatan[];
           ))}
         </select>
         <div style={{ flex: 1 }} />
-        <button className="btn ghost" onClick={() => window.print()}>
-          Cetak
-        </button>
+        <a className="btn xl" href={`/ekspor/mingguan?minggu=${senin}${fc ? `&kategori=${fc}` : ""}`} download title="Unduh jadwal minggu ini (Excel)">
+          <Icon name="xls" />
+          Cetak mingguan
+        </a>
         <button className="btn" onClick={layarPenuh}>
           <Icon name="full" />
           Layar penuh

@@ -37,6 +37,10 @@ export function Kalender({ bulan, list, tglAwal }: { bulan: string; list: Kegiat
             <Link className="btn ghost" href="/kalender" style={{ textDecoration: "none" }}>
               Hari ini
             </Link>
+            <a className="btn xl" href={`/ekspor/bulanan?bulan=${bulan.slice(0, 7)}`} download title="Unduh jadwal bulan ini (Excel)">
+              <Icon name="xls" />
+              Cetak bulanan
+            </a>
           </div>
           <div className="cal">
             {["Sen", "Sel", "Rab", "Kam", "Jum", "Sab", "Min"].map((d) => (

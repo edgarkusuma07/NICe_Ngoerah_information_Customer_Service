@@ -51,9 +51,9 @@ Sebelumnya, jadwal kegiatan Ka. Sub Bag Hukum ditulis di papan tulis kantor (kol
 | Menu | Kegunaan |
 |---|---|
 | **Dashboard** | Sapaan, kegiatan berikutnya, ringkasan bulan berjalan (total, jam kegiatan, terlambat, selesai), sebaran kategori, grafik aktivitas minggu ini, agenda mendatang. |
-| **Kalender** | Tampilan bulanan; klik tanggal untuk melihat dan menambah kegiatan pada hari itu. |
-| **Jadwal harian** | Timeline per jam (05.00–24.00) dengan garis "sekarang"; klik jam kosong untuk langsung mengisi form. |
-| **Papan kegiatan** | Versi digital papan tulis kantor: tabel mingguan per hari, judul papan bisa diedit, filter kategori, mode **layar penuh** untuk TV ruangan, **cetak**, dan pembaruan otomatis tiap 30 detik. |
+| **Kalender** | Tampilan bulanan; klik tanggal untuk melihat dan menambah kegiatan pada hari itu. Tombol **Cetak bulanan** mengunduh jadwal sebulan (Excel). |
+| **Jadwal harian** | Timeline per jam (05.00–24.00) dengan garis "sekarang"; klik jam kosong untuk langsung mengisi form. Tombol **Cetak harian** mengunduh jadwal hari itu (Excel). |
+| **Papan kegiatan** | Versi digital papan tulis kantor: tabel mingguan per hari, judul papan bisa diedit, filter kategori, mode **layar penuh** untuk TV ruangan, **Cetak mingguan** (Excel, mengikuti filter kategori), dan pembaruan otomatis tiap 30 detik. |
 | **Monitoring** | Filter periode (bulan ini, bulan lalu, 3/6 bulan, tahun ini, rentang kustom), kategori, status, dan pencarian; grafik status, tingkat penyelesaian, rekap per kategori, daftar "perlu tindak lanjut", tabel detail, **unduh PDF / Excel**, dan cetak. |
 | **Pengguna** *(admin)* | Kelola akun lengkap: tambah, cari & filter, ubah nama/email/bidang/peran/status, ganti password (dengan pembuat password acak), dan hapus akun. |
 
@@ -247,7 +247,15 @@ Dari menu **Monitoring**, laporan mengikuti filter yang sedang aktif.
 
 - **PDF** (A4 landscape): kop RSUP Prof. Ngoerah, judul *Laporan Rekap Kegiatan*, ringkasan, rekap per kategori, tabel detail, kolom tanda tangan *Mengetahui, Ka. Sub Bag Hukum*, dan nomor halaman.
 - **Excel**: sheet **Rekap** (ringkasan & per kategori) dan **Detail kegiatan** (header beku dan filter otomatis).
-- **Cetak**: tombol cetak di halaman Monitoring dan Papan memakai tata letak khusus cetak.
+- **Cetak**: tombol cetak di halaman Monitoring memakai tata letak khusus cetak.
+
+Selain itu, ada unduhan **Excel jadwal** bergaya papan kantor (kolom NO, HARI, TANGGAL digabung per hari, judul berkop, ringkasan status, siap cetak A4 landscape):
+
+| Tombol | Halaman | Isi |
+|---|---|---|
+| Cetak harian | Jadwal harian | Semua kegiatan pada tanggal yang dipilih |
+| Cetak mingguan | Papan kegiatan | Senin–Minggu, hari kosong ditandai "—" |
+| Cetak bulanan | Kalender | Hari-hari yang memiliki kegiatan dalam bulan yang dipilih |
 
 ## Keamanan
 

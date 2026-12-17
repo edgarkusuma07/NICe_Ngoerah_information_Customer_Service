@@ -405,3 +405,4 @@ a{color:inherit}
 .ib.del:hover{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
 .btn.bahaya{background:#b91c1c}.btn.bahaya:hover{background:#991b1b}
 .err.ok{background:var(--g1);color:var(--g7)}
+a.btn{text-decoration:none}

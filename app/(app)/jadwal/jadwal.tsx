@@ -73,6 +73,10 @@ export function Jadwal({ tgl, list }: { tgl: string; list: Kegiatan[] }) {
             </div>
             <div className="sp" />
             <span className="pill flat">Klik jam kosong untuk mengisi</span>
+            <a className="btn xl" href={`/ekspor/harian?tgl=${tgl}`} download title="Unduh jadwal hari ini (Excel)">
+              <Icon name="xls" />
+              Cetak harian
+            </a>
           </div>
           <div className="tl">
             {[...Array(H1 - H0)].map((_, i) => {
