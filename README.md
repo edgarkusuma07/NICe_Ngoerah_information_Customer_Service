@@ -55,7 +55,7 @@ Sebelumnya, jadwal kegiatan Ka. Sub Bag Hukum ditulis di papan tulis kantor (kol
 | **Jadwal harian** | Timeline per jam (05.00–24.00) dengan garis "sekarang"; klik jam kosong untuk langsung mengisi form. |
 | **Papan kegiatan** | Versi digital papan tulis kantor: tabel mingguan per hari, judul papan bisa diedit, filter kategori, mode **layar penuh** untuk TV ruangan, **cetak**, dan pembaruan otomatis tiap 30 detik. |
 | **Monitoring** | Filter periode (bulan ini, bulan lalu, 3/6 bulan, tahun ini, rentang kustom), kategori, status, dan pencarian; grafik status, tingkat penyelesaian, rekap per kategori, daftar "perlu tindak lanjut", tabel detail, **unduh PDF / Excel**, dan cetak. |
-| **Pengguna** *(admin)* | Tambah akun staf, ubah peran Admin/Staf, aktifkan atau nonaktifkan akun. |
+| **Pengguna** *(admin)* | Kelola akun lengkap: tambah, cari & filter, ubah nama/email/bidang/peran/status, ganti password (dengan pembuat password acak), dan hapus akun. |
 
 Fitur pendukung: pencarian global di topbar, tombol **Urungkan** setelah menghapus kegiatan, opsi waktu "sampai selesai", kategori berwarna (Rapat, Kajian hukum, Perjanjian, Publikasi, Pengaduan, Acara, Lainnya), dan tampilan responsif.
 
@@ -253,7 +253,7 @@ Dari menu **Monitoring**, laporan mengikuti filter yang sedang aktif.
 
 - Semua halaman wajib login (`proxy.ts`); akun nonaktif dikeluarkan otomatis.
 - **Row Level Security** aktif di semua tabel: hanya pengguna aktif yang dapat membaca/menulis; pengunjung tanpa login ditolak.
-- Kelola pengguna hanya untuk admin dan dicek ulang di server; admin tidak bisa menonaktifkan akunnya sendiri.
+- Kelola pengguna hanya untuk admin dan dicek ulang di server; admin tidak bisa mengubah peran, menonaktifkan, atau menghapus akunnya sendiri, sehingga selalu ada minimal satu admin.
 - Input divalidasi dengan Zod di server; key rahasia hanya dipakai di server (`server-only`).
 
 ## Deploy

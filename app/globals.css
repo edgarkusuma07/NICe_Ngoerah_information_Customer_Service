@@ -389,8 +389,19 @@ a{color:inherit}
 .login h2{margin:0 0 4px;font-size:26px}
 @media(max-width:860px){.login{grid-template-columns:minmax(0,1fr)}.login .art{padding:28px;min-height:auto}.login .art svg.scene,.login .art img.foto{display:none}.login .brand.besar b{font-size:26px}.login .instansi img{height:64px}.login .art h1{font-size:32px}}
 /* pengguna */
-.peran{display:inline-block;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#eef0ec;color:#3b463f}
+.peran{display:inline-block;white-space:nowrap;font-size:12px;font-weight:700;padding:2px 10px;border-radius:99px;background:#eef0ec;color:#3b463f}
 .peran.admin{background:var(--g1);color:var(--g7)}
 .peran.off{background:#fee2e2;color:#b91c1c}
 @media(max-width:900px){.panel>form{display:none}}
 .mini{height:36px;padding:0 14px;font-size:13px}
+
+/* Pengguna */
+.ufilter{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.ufilter .sel{height:40px}
+.ufilter input.sel{flex:1 1 220px;min-width:0;border-radius:99px;border:1px solid var(--line);padding:0 16px;font-size:14px}
+.uaksi{display:flex;gap:6px;justify-content:flex-end}
+.ib{width:36px;height:36px;border-radius:10px;border:1px solid var(--line);background:#fff;color:#3b463f;display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:var(--g1);color:var(--g8)}
+.ib.del:hover{background:#fee2e2;color:#b91c1c;border-color:#fecaca}
+.btn.bahaya{background:#b91c1c}.btn.bahaya:hover{background:#991b1b}
+.err.ok{background:var(--g1);color:var(--g7)}
