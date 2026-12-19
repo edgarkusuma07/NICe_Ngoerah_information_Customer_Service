@@ -6,19 +6,17 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { logout } from "@/app/(auth)/login/actions";
 import { Icon, type IconName } from "@/components/icon";
 import { useKegiatan } from "@/components/kegiatan-provider";
-import { fmtPanjang, pd, type Kegiatan } from "@/lib/kegiatan";
+import { fmtPanjang, pd } from "@/lib/kegiatan";
 
 type Menu = { href: string; label: string; icon: IconName; cnt?: number; late?: boolean };
 
 export function AppShell({
   user,
   hitung,
-  berikutnya,
   children,
 }: {
   user: { nama: string; peran: "admin" | "staf" | "operator"; bidang: string | null };
   hitung: { bulan: number; hariIni: number; minggu: number; terlambat: number };
-  berikutnya: Kegiatan | null;
   children: React.ReactNode;
 }) {
   const path = usePathname();
@@ -57,7 +55,6 @@ export function AppShell({
     return () => ro.disconnect();
   }, [path]);
 
-  const hari = berikutnya ? Math.round((pd(berikutnya.tanggal).getTime() - pd(today).getTime()) / 864e5) : 0;
   const inisial = user.nama.split(/\s+/).map((s) => s[0]).slice(0, 2).join("").toUpperCase();
 
   return (
@@ -84,22 +81,7 @@ export function AppShell({
               </Link>
             ))}
           </nav>
-          {!operator && <div className="trip">
-            <svg className="bgm" viewBox="0 0 150 80" aria-hidden="true">
-              <rect x="20" y="34" width="34" height="46" fill="#1f9d55" />
-              <rect x="54" y="14" width="46" height="66" fill="#1f9d55" />
-              <rect x="100" y="30" width="38" height="50" fill="#1f9d55" />
-              <path d="M73 22h8v6h6v8h-6v6h-8v-6h-6v-8h6z" fill="#fff" />
-            </svg>
-            <span className="tag">
-              <Icon name="pin" size={14} />
-              Agenda berikutnya
-            </span>
-            <h4>{berikutnya ? berikutnya.judul : "Belum ada agenda"}</h4>
-            <p>{berikutnya ? `${berikutnya.tempat} · ${hari === 0 ? "hari ini" : `${hari} hari lagi`}` : "Tambahkan agenda baru"}</p>
-            <button onClick={() => bukaForm(berikutnya)}>{berikutnya ? "Lihat detail" : "Buat agenda"}</button>
-          </div>}
-          <form action={logout}>
+          <form action={logout} className="keluar">
             <button className="logout">
               <Icon name="logout" size={18} />
               Keluar

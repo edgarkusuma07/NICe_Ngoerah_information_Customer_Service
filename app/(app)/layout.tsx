@@ -2,7 +2,7 @@ import { AppShell } from "@/components/app-shell";
 import { KegiatanProvider } from "@/components/kegiatan-provider";
 import { requireUser } from "@/lib/auth";
 import { ambilKegiatan } from "@/lib/data";
-import { addD, pd, sekarangWita, senin, statusOf, urut, ymd } from "@/lib/kegiatan";
+import { addD, pd, sekarangWita, senin, statusOf, ymd } from "@/lib/kegiatan";
 
 export default async function AppLayout({ children }: LayoutProps<"/">) {
   const user = await requireUser();
@@ -22,11 +22,10 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
     minggu: L.filter((a) => a.tanggal >= mon && a.tanggal <= sun).length,
     terlambat: L.filter((a) => statusOf(a, now.stamp) === "terlambat").length,
   };
-  const berikutnya = L.filter((a) => !a.selesai && `${a.tanggal} ${a.mulai}` > now.stamp).sort(urut)[0] ?? null;
 
   return (
     <KegiatanProvider stampAwal={now.stamp}>
-      <AppShell user={{ nama: user.nama, peran: user.peran, bidang: user.bidang }} hitung={hitung} berikutnya={berikutnya}>
+      <AppShell user={{ nama: user.nama, peran: user.peran, bidang: user.bidang }} hitung={hitung}>
         {children}
       </AppShell>
     </KegiatanProvider>
