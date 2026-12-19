@@ -7,7 +7,7 @@ export type CurrentUser = {
   id: string;
   nama: string;
   email: string;
-  peran: "admin" | "staf";
+  peran: "admin" | "staf" | "operator";
   bidang: "hukum" | "humas" | null;
 };
 
@@ -27,6 +27,12 @@ export async function requireUser(): Promise<CurrentUser> {
   if (!user) redirect("/login");
   return user;
 }
+
+/** Humas (staf bidang humas) dan admin boleh mengelola isi Bank Informasi. */
+export const bisaKelolaInfo = (u: Pick<CurrentUser, "peran" | "bidang">) => u.peran === "admin" || (u.peran === "staf" && u.bidang === "humas");
+
+/** Pengisi rekap harian layanan: operator, admin, dan staf Humas. */
+export const bisaIsiRekap = (u: Pick<CurrentUser, "peran" | "bidang">) => u.peran === "operator" || bisaKelolaInfo(u);
 
 export async function requireAdmin(): Promise<CurrentUser> {
   const user = await requireUser();

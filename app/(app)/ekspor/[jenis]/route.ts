@@ -6,7 +6,7 @@ import { buatExcelJadwal } from "@/lib/laporan";
 
 export async function GET(request: Request, ctx: RouteContext<"/ekspor/[jenis]">) {
   const user = await getCurrentUser();
-  if (!user) return new Response("Tidak diizinkan", { status: 401 });
+  if (!user || user.peran === "operator") return new Response("Tidak diizinkan", { status: 401 });
   const { jenis } = await ctx.params;
   const sp = new URL(request.url).searchParams;
   const T = hariIni();

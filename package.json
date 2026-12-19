@@ -13,6 +13,7 @@
     "db:push": "supabase db push",
     "seed:admin": "tsx --env-file=.env.local scripts/seed-admin.ts",
     "seed:demo": "tsx --env-file=.env.local scripts/seed-demo.ts",
+    "seed:info": "tsx --env-file=.env.local scripts/seed-info.ts",
     "test:laporan": "tsx scripts/uji-laporan.ts"
   },
   "dependencies": {

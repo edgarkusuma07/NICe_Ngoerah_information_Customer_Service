@@ -11,7 +11,8 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   const awalBulan = new Date(T.getFullYear(), T.getMonth(), 1);
   const dari = ymd(new Date(T.getFullYear(), T.getMonth() - 2, 1));
   const sampai = ymd(addD(T, 180));
-  const L = await ambilKegiatan(dari, sampai);
+  // Operator Bank Informasi tidak memuat data kegiatan.
+  const L = user.peran === "operator" ? [] : await ambilKegiatan(dari, sampai);
 
   const mon = ymd(senin(T)), sun = ymd(addD(senin(T), 6));
   const akhirBulan = ymd(new Date(T.getFullYear(), T.getMonth() + 1, 0));

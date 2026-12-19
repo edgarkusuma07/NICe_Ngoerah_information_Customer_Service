@@ -4,6 +4,7 @@ import type { Database } from "@/lib/database.types";
 import { SUPABASE_PUBLISHABLE_KEY, SUPABASE_SIAP, SUPABASE_URL } from "./env";
 
 const PUBLIC_PATHS = ["/login"];
+const OPERATOR_PATHS = ["/rekap", "/informasi"];
 
 export async function updateSession(request: NextRequest) {
   if (!SUPABASE_SIAP) {
@@ -35,13 +36,18 @@ export async function updateSession(request: NextRequest) {
   if (!userId && !isPublic) return redirectWithCookies(request, response, "/login");
   if (userId) {
     // Akun tanpa profil NICe yang aktif (mis. dinonaktifkan admin) langsung dikeluarkan.
-    const { data: p } = await supabase.from("profil").select("aktif").eq("id", userId).maybeSingle();
+    const { data: p } = await supabase.from("profil").select("aktif, peran").eq("id", userId).maybeSingle();
     if (!p?.aktif) {
       await supabase.auth.signOut({ scope: "local" });
       return isPublic ? response : redirectWithCookies(request, response, "/login");
     }
+    const beranda = p.peran === "operator" ? "/rekap" : "/";
+    if (isPublic) return redirectWithCookies(request, response, beranda);
+    // Operator hanya membuka Dashboard Rekap dan Bank Informasi.
+    if (p.peran === "operator" && !OPERATOR_PATHS.some((o) => path === o || path.startsWith(`${o}/`))) {
+      return redirectWithCookies(request, response, beranda);
+    }
   }
-  if (userId && isPublic) return redirectWithCookies(request, response, "/");
   return response;
 }
 

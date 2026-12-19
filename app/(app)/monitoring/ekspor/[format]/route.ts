@@ -5,7 +5,7 @@ import { buatExcel, buatPdf } from "@/lib/laporan";
 
 export async function GET(request: Request, ctx: RouteContext<"/monitoring/ekspor/[format]">) {
   const user = await getCurrentUser();
-  if (!user) return new Response("Tidak diizinkan", { status: 401 });
+  if (!user || user.peran === "operator") return new Response("Tidak diizinkan", { status: 401 });
   const { format } = await ctx.params;
   if (format !== "excel" && format !== "pdf") return new Response("Format tidak dikenal", { status: 404 });
 

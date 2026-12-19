@@ -6,7 +6,9 @@ import { PasswordInput } from "@/components/password-input";
 import { useKegiatan } from "@/components/kegiatan-provider";
 import { gantiPassword, hapusPengguna, tambahPengguna, ubahPengguna, type Hasil, type PenggunaState, type UbahanPengguna } from "./actions";
 
-type P = { id: string; nama: string; email: string; peran: "admin" | "staf"; bidang: "hukum" | "humas" | null; aktif: boolean };
+const namaPeran = (p: string) => (p === "admin" ? "Admin" : p === "operator" ? "Operator" : "Staf");
+
+type P = { id: string; nama: string; email: string; peran: "admin" | "staf" | "operator"; bidang: "hukum" | "humas" | null; aktif: boolean };
 type Mode = { jenis: "ubah" | "password" | "hapus"; u: P } | null;
 
 const namaBidang = (b: P["bidang"]) => (b === "hukum" ? "Hukum" : b === "humas" ? "Humas" : "—");
@@ -55,6 +57,7 @@ export function DaftarPengguna({ list, meId }: { list: P[]; meId: string }) {
               <option value="">Semua peran</option>
               <option value="admin">Admin</option>
               <option value="staf">Staf</option>
+              <option value="operator">Operator</option>
             </select>
             <select className="sel" value={fStatus} onChange={(e) => setFStatus(e.target.value)} aria-label="Filter status">
               <option value="">Semua status</option>
@@ -73,7 +76,7 @@ export function DaftarPengguna({ list, meId }: { list: P[]; meId: string }) {
                     <td><b>{u.nama}</b>{u.id === meId && <span className="peran" style={{ marginLeft: 6 }}>Anda</span>}</td>
                     <td>{u.email}</td>
                     <td>{namaBidang(u.bidang)}</td>
-                    <td><span className={`peran ${u.peran === "admin" ? "admin" : ""}`}>{u.peran === "admin" ? "Admin" : "Staf"}</span></td>
+                    <td><span className={`peran ${u.peran === "admin" ? "admin" : ""}`}>{namaPeran(u.peran)}</span></td>
                     <td><span className={`peran ${u.aktif ? "admin" : "off"}`}>{u.aktif ? "Aktif" : "Non-aktif"}</span></td>
                     <td>
                       <div className="uaksi">
@@ -104,7 +107,7 @@ export function DaftarPengguna({ list, meId }: { list: P[]; meId: string }) {
             <label>Password awal<PasswordInput name="password" required minLength={8} autoComplete="new-password" /></label>
             <div className="row">
               <label>Bidang<select name="bidang" defaultValue=""><option value="">—</option><option value="hukum">Hukum</option><option value="humas">Humas</option></select></label>
-              <label>Peran<select name="peran" defaultValue="staf"><option value="staf">Staf</option><option value="admin">Admin</option></select></label>
+              <label>Peran<select name="peran" defaultValue="staf"><option value="staf">Staf</option><option value="operator">Operator</option><option value="admin">Admin</option></select></label>
             </div>
             <button className="btn" disabled={pending}>{pending ? "Menyimpan…" : "Buat akun"}</button>
           </form>
@@ -181,7 +184,7 @@ function FormUbah({ u, diriSendiri, pending, batal, simpan }: { u: P; diriSendir
         </label>
         <label>Peran
           <select value={x.peran} disabled={diriSendiri} onChange={(e) => setX({ ...x, peran: e.target.value as UbahanPengguna["peran"] })}>
-            <option value="staf">Staf</option><option value="admin">Admin</option>
+            <option value="staf">Staf</option><option value="operator">Operator</option><option value="admin">Admin</option>
           </select>
         </label>
       </div>

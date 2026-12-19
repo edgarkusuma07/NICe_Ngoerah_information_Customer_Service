@@ -8,7 +8,12 @@ import { Item, Kosong, StatusPill } from "@/components/item";
 import { useKegiatan } from "@/components/kegiatan-provider";
 import { addD, BULAN, durasi, fmtD, fmtJam, HARI, KATEGORI, KATEGORI_KEYS, pd, rekap, waktu, ymd, type FilterMonitoring, type Kegiatan } from "@/lib/kegiatan";
 
-export function Monitoring({ list, filter, p }: { list: Kegiatan[]; filter: FilterMonitoring; p: { a: string; b: string; label: string } }) {
+export type RingkasLayanan = {
+  total: number; hariTerisi: number; terverifikasi: number; belum: number;
+  kategori: { n: string; v: number }[]; topik: { id: string; nama: string; v: number }[];
+};
+
+export function Monitoring({ list, filter, p, layanan }: { list: Kegiatan[]; filter: FilterMonitoring; p: { a: string; b: string; label: string }; layanan: RingkasLayanan | null }) {
   const { stamp, today, bukaForm } = useKegiatan();
   const router = useRouter();
   const path = usePathname();
@@ -213,6 +218,45 @@ export function Monitoring({ list, filter, p }: { list: Kegiatan[]; filter: Filt
             {L.some((x) => x.status === "terlambat") ? L.filter((x) => x.status === "terlambat").slice(0, 6).map((x) => <Item key={x.id} k={x} tanggal />) : <Kosong>Tidak ada kegiatan terlambat.</Kosong>}
           </div>
         </div>
+        {layanan && (
+          <div className="card s12">
+            <div className="hd">
+              <div>
+                <h3>Rekap layanan informasi &amp; Humas</h3>
+                <p className="sub">
+                  {layanan.total} aktivitas · {layanan.hariTerisi} hari terisi · {layanan.terverifikasi} hari terverifikasi
+                  {layanan.belum > 0 && <> · <b style={{ color: "#b45309" }}>{layanan.belum} hari belum diverifikasi</b></>}
+                </p>
+              </div>
+              <div className="sp" />
+              <a className="btn ghost mini noprint" href={`/rekap/ekspor/xlsx?dari=${p.a}&sampai=${p.b}`} download><Icon name="xls" size={16} />Excel</a>
+              <a className="btn ghost mini noprint" href={`/rekap/ekspor/pdf?dari=${p.a}&sampai=${p.b}`} download><Icon name="pdf" size={16} />PDF</a>
+              <a className="btn ghost mini noprint" href="/rekap">Buka rekap</a>
+            </div>
+            <div className="ml-grid">
+              <div className="hbar">
+                {layanan.kategori.map((k) => {
+                  const max = Math.max(1, ...layanan.kategori.map((x) => x.v));
+                  return (
+                    <div key={k.n} className="hrow">
+                      <span title={k.n}>{k.n}</span>
+                      <div className="tr"><i style={{ width: `${(k.v / max) * 100}%`, background: "var(--g5)" }} /></div>
+                      <b>{k.v}</b>
+                    </div>
+                  );
+                })}
+              </div>
+              <div>
+                <b style={{ fontSize: 14 }}>Topik paling sering ditanyakan</b>
+                {layanan.topik.length ? (
+                  <ol className="rk-topik" style={{ marginTop: 10 }}>
+                    {layanan.topik.map((t) => <li key={t.id}><span>{t.nama}</span><i style={{ width: `${(t.v / layanan.topik[0].v) * 100}%` }} /><b>{t.v}</b></li>)}
+                  </ol>
+                ) : <p className="sub">Belum ada topik tercatat di periode ini.</p>}
+              </div>
+            </div>
+          </div>
+        )}
         <div className="card s12">
           <div className="hd">
             <div>

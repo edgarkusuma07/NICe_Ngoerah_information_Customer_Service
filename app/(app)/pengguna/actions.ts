@@ -17,7 +17,7 @@ const baru = z.object({
   nama: z.string().trim().min(1, "Nama wajib diisi.").max(80),
   email: z.string().trim().toLowerCase().pipe(z.email("Format email tidak valid.")),
   password: z.string().min(8, "Password minimal 8 karakter.").max(72),
-  peran: z.enum(["admin", "staf"]),
+  peran: z.enum(["admin", "staf", "operator"]),
   bidang: z.enum(["hukum", "humas", ""]),
 });
 
@@ -51,7 +51,7 @@ const ubahan = z.object({
   nama: z.string().trim().min(1, "Nama wajib diisi.").max(80),
   email: z.string().trim().toLowerCase().pipe(z.email("Format email tidak valid.")),
   bidang: z.enum(["hukum", "humas", ""]),
-  peran: z.enum(["admin", "staf"]),
+  peran: z.enum(["admin", "staf", "operator"]),
   aktif: z.boolean(),
 });
 export type UbahanPengguna = z.input<typeof ubahan>;

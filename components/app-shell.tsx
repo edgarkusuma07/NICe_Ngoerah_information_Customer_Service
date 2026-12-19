@@ -16,7 +16,7 @@ export function AppShell({
   berikutnya,
   children,
 }: {
-  user: { nama: string; peran: "admin" | "staf"; bidang: string | null };
+  user: { nama: string; peran: "admin" | "staf" | "operator"; bidang: string | null };
   hitung: { bulan: number; hariIni: number; minggu: number; terlambat: number };
   berikutnya: Kegiatan | null;
   children: React.ReactNode;
@@ -28,14 +28,21 @@ export function AppShell({
   const [indY, setIndY] = useState<number | null>(null);
   const [q, setQ] = useState("");
 
-  const menu: Menu[] = [
+  const operator = user.peran === "operator";
+  const info: Menu = { href: "/informasi", label: "Bank Informasi", icon: "info" };
+  const rekap: Menu = { href: "/rekap", label: operator ? "Dashboard rekap" : "Rekap layanan", icon: "list" };
+  const menu: Menu[] = operator ? [rekap, info] : [
     { href: "/", label: "Dashboard", icon: "home" },
     { href: "/kalender", label: "Kalender", icon: "cal", cnt: hitung.bulan },
     { href: "/jadwal", label: "Jadwal harian", icon: "clock", cnt: hitung.hariIni },
     { href: "/papan", label: "Papan kegiatan", icon: "board", cnt: hitung.minggu },
+    info,
+    rekap,
     { href: "/monitoring", label: "Monitoring", icon: "chart", cnt: hitung.terlambat || undefined, late: true },
     ...(user.peran === "admin" ? [{ href: "/pengguna", label: "Pengguna", icon: "users" as const }] : []),
   ];
+  // Halaman layanan punya pencarian/aksi sendiri; kolom cari kegiatan & tombol Tambah disembunyikan.
+  const diInfo = path.startsWith("/informasi") || path.startsWith("/rekap");
   const aktif = menu.find((m) => (m.href === "/" ? path === "/" : path.startsWith(m.href))) ?? menu[0];
 
   // Tab aktif yang menyatu ke konten bergeser halus ke menu yang dipilih.
@@ -77,7 +84,7 @@ export function AppShell({
               </Link>
             ))}
           </nav>
-          <div className="trip">
+          {!operator && <div className="trip">
             <svg className="bgm" viewBox="0 0 150 80" aria-hidden="true">
               <rect x="20" y="34" width="34" height="46" fill="#1f9d55" />
               <rect x="54" y="14" width="46" height="66" fill="#1f9d55" />
@@ -91,7 +98,7 @@ export function AppShell({
             <h4>{berikutnya ? berikutnya.judul : "Belum ada agenda"}</h4>
             <p>{berikutnya ? `${berikutnya.tempat} · ${hari === 0 ? "hari ini" : `${hari} hari lagi`}` : "Tambahkan agenda baru"}</p>
             <button onClick={() => bukaForm(berikutnya)}>{berikutnya ? "Lihat detail" : "Buat agenda"}</button>
-          </div>
+          </div>}
           <form action={logout}>
             <button className="logout">
               <Icon name="logout" size={18} />
@@ -108,7 +115,7 @@ export function AppShell({
             <div className="date">{fmtPanjang(pd(today))}</div>
           </div>
           <div className="sp" />
-          <form
+          {!diInfo && <><form
             className="search"
             role="search"
             onSubmit={(e) => {
@@ -122,13 +129,13 @@ export function AppShell({
           <button className="btn" onClick={() => bukaForm(null)}>
             <Icon name="plus" />
             Tambah
-          </button>
+          </button></>}
           <div className="user">
             <div className="ava">{inisial}</div>
             <div>
               <b>{user.nama}</b>
               <small>
-                {user.peran === "admin" ? "Admin" : "Staf"}
+                {user.peran === "admin" ? "Admin" : operator ? "Operator Bank Informasi" : "Staf"}
                 {user.bidang ? ` · ${user.bidang === "hukum" ? "Hukum" : "Humas"}` : ""}
               </small>
             </div>
